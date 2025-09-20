@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e0f7fa;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+        .search-box {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .search-box input {
+            flex-grow: 1;
+            padding: 12px 20px;
+            border: 2px solid #b2ebf2;
+            border-radius: 50px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .search-box input:focus {
+            border-color: #00bcd4;
+        }
+        .search-box button {
+            padding: 12px 20px;
+            border: none;
+            background-color: #00bcd4;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+        }
+        .search-box button:hover {
+            background-color: #00acc1;
+        }
+        .search-box button:active {
+            transform: scale(0.98);
+        }
+        .message {
+            color: #757575;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        .weather-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            text-align: center;
+        }
+        .weather-info.hidden {
+            display: none;
+        }
+        .weather-info h2 {
+            font-size: 32px;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #263238;
+        }
+        .weather-info img {
+            width: 100px;
+            height: 100px;
+            margin: -20px 0;
+        }
+        .weather-info p {
+            font-size: 18px;
+            margin: 5px 0;
+            color: #546e7a;
+            font-weight: 500;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .detail-item {
+            background-color: #e0f7fa;
+            border-radius: 16px;
+            padding: 15px;
+            text-align: left;
+        }
+        .detail-item p {
+            margin: 0;
+            font-size: 14px;
+            color: #00796b;
+            font-weight: 600;
+        }
+        .detail-item span {
+            display: block;
+            margin-top: 5px;
+            font-size: 20px;
+            color: #263238;
+            font-weight: 500;
+        }
+        /* Fade in effect for the container on page load */
+        .container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .container {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease-out;
+        }
+        body.loaded .container {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="loaded">
+
+    <div class="container">
+        <h1>Weather App</h1>
+        <div class="search-box">
+            <input type="text" id="city-input" placeholder="Enter city name...">
+            <button id="search-button">Search</button>
+        </div>
+
+        <div id="message" class="message">Enter a city to see the weather.</div>
+
+        <div id="weather-info" class="weather-info hidden">
+            <h2 id="city-name"></h2>
+            <img id="weather-icon" src="" alt="Weather Icon">
+            <p id="weather-description"></p>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <p>Temperature</p>
+                    <span id="temperature"></span>
+                </div>
+                <div class="detail-item">
+                    <p>Humidity</p>
+                    <span id="humidity"></span>
+                </div>
+                <div class="detail-item">
+                    <p>Wind Speed</p>
+                    <span id="wind-speed"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
